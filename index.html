@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sånghäfte - Peter 50</title>
+  <style>
+      * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+      }
+
+      body {
+          font-family: 'Georgia', serif;
+          background: white;
+          min-height: 100vh;
+      }
+
+      .container {
+          max-width: 800px;
+          margin: 0 auto;
+          background: white;
+          border-radius: 20px;
+          box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+          padding: 40px;
+          position: relative;
+          overflow: hidden;
+      }
+
+      .container::before {
+          content: '🎈';
+          position: absolute;
+          font-size: 100px;
+          opacity: 0.1;
+          top: -20px;
+          right: -20px;
+      }
+
+      .container::after {
+          content: '🎂';
+          position: absolute;
+          font-size: 100px;
+          opacity: 0.1;
+          bottom: -20px;
+          left: -20px;
+      }
+
+      h1 {
+          color: #764ba2;
+          text-align: center;
+          margin-bottom: 40px;
+          font-size: 2.5em;
+          text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      .song {
+          border-radius: 15px;
+          padding: 30px;
+          margin-bottom: 30px;
+          border: 1px solid #eee;
+          box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .song-title {
+          color: #c92a2a;
+          font-size: 1.8em;
+          margin-bottom: 10px;
+          display: flex;
+          align-items: center;
+          gap: 10px;
+      }
+
+      .melody {
+          color: #666;
+          font-style: italic;
+          margin-bottom: 20px;
+          font-size: 0.9em;
+      }
+
+      .lyrics {
+          line-height: 1.8;
+          color: #333;
+          white-space: pre-line;
+      }
+
+      .decoration {
+          text-align: center;
+          font-size: 2em;
+          margin: 20px 0;
+      }
+
+      /* Click to start overlay */
+      .start-overlay {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background: rgba(0, 0, 0, 0.8);
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          z-index: 10000;
+          cursor: pointer;
+      }
+
+      .start-button {
+          background: #764ba2;
+          color: white;
+          padding: 20px 40px;
+          border-radius: 15px;
+          font-size: 1.5em;
+          border: none;
+          cursor: pointer;
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+          transition: transform 0.2s;
+      }
+
+      .start-button:hover {
+          transform: scale(1.05);
+      }
+
+      /* Confetti Styles */
+      .confetti {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          pointer-events: none;
+          z-index: 9999;
+      }
+
+      .confetti-piece {
+          position: absolute;
+          width: 10px;
+          height: 10px;
+          background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #f9ca24, #f0932b, #eb4d4b, #6c5ce7);
+          animation: confetti-fall 3s ease-out forwards;
+      }
+
+      .confetti-piece:nth-child(2n) {
+          background: linear-gradient(45deg, #a29bfe, #fd79a8, #fdcb6e, #55a3ff, #ff9ff3, #54a0ff);
+          width: 8px;
+          height: 8px;
+      }
+
+      .confetti-piece:nth-child(3n) {
+          background: linear-gradient(45deg, #ff6348, #ff4757, #2ed573, #1e90ff, #ffa502);
+          width: 12px;
+          height: 12px;
+          border-radius: 50%;
+      }
+
+      .confetti-piece:nth-child(4n) {
+          background: linear-gradient(45deg, #ff9ff3, #54a0ff, #5f27cd, #00d2d3);
+          transform: rotate(45deg);
+      }
+
+      @keyframes confetti-fall {
+          0% {
+              transform: translateX(0) translateY(0) rotate(0deg);
+              opacity: 1;
+          }
+          100% {
+              transform: translateX(var(--dx)) translateY(var(--dy)) rotate(720deg);
+              opacity: 0;
+          }
+      }
+  </style>
+</head>
+<body>
+<!-- Start overlay for audio permission -->
+<div class="start-overlay" id="startOverlay">
+  <button class="start-button">🎉 Klicka för att starta festen! 🎉</button>
+</div>
+
+<div class="container">
+  <h1>Grattis Peter Löken!</h1>
+
+  <div class="song">
+    <div class="song-title">🎵 Hej bonnapojkar</div>
+    <div class="melody">Melodi: Hej tomtegubbar</div>
+    <div class="lyrics">Hej bonnapojkar ifrån slätta
+      emellan Väna' å Vätta'.
+      Hej bonnapojkar ifrån slätta
+      emellan Väna' å Vätta'.
+      Nu ska vi supa, nu ska vi schonga
+      för vi ä' glada å vi ä' onga.
+      Hej bonnapojkar ifrån slätta
+      emellan Väna' å Vätta'.</div>
+  </div>
+
+  <div class="decoration">✨ 🎈 ✨</div>
+
+  <div class="song">
+    <div class="song-title">🦀 Vi äter musselkanter</div>
+    <div class="melody">Melodi: Vi äro musikanter</div>
+    <div class="lyrics">Vi äter musselkanter allt ifrån Skagerack.
+      Vi äter musselkanter allt ifrån Skagerack.
+      Vi kan krubba krabba,
+      sjöhäst, hummerklo.
+      Vi kan käka räka må ni tro.
+      Och vi vill se att rom fyller alla,
+      rom fyller alla, rom fyller alla.
+      Ja, vi vill se att rom fyller alla,
+      rom fyller även mig.
+
+      Ja, vi vill se att rom fyller alla,
+      rom fyller alla, rom fyller alla.
+      Ja, vi vill se att rom fyller alla,
+      rom fyller även DIG!</div>
+  </div>
+
+  <div class="decoration">🎁 🎂 🎁</div>
+
+  <div class="song">
+    <div class="song-title">🎊 Bamses festvisa</div>
+    <div class="melody">Melodi: Vinjetten till Bamse</div>
+    <div class="lyrics">Jag skall festa, ta det lugnt med spriten,
+      ha det roligt utan att va' full.
+      Inte krypa runt med festeliten,
+      ta det sansar för min egen skull.
+
+      Först en öl i torra strupen,
+      efter det så kommer supen,
+      i med vinet ner med punschen,
+      sist en groggbuffé
+
+      Jag blir skitfull, däckar först av alla,
+      missar festen, men vad gör väl de'?
+      Blandar hejdlöst öl och gammal filmjölk,
+      kastar upp på bordsdamen breve'.
+
+      Spyan rinner nerför ylleslipsen,
+      ravioli torkar i mitt hår.
+      Vem har lagt mig under matsalsbordet,
+      vems är gaffeln i mitt högra lår?</div>
+  </div>
+
+  <div class="decoration">🎵 🎶 🎵</div>
+
+  <div class="song">
+    <div class="song-title">🐸 Helan går</div>
+    <div class="melody">Melodi: Trad.</div>
+    <div class="lyrics">Helan går,
+      sjung hopp faderallan lallan lej.
+      Helan går,
+      sjung hopp faderallan lej.
+      Och den som inte helan tar,
+      han heller inte halvan får.
+      Helan gåååår, (snupsen taaages)
+      sjung hopp faderallan lej.</div>
+  </div>
+
+  <div class="decoration">🌟 🎉 🌟</div>
+
+  <div class="song">
+    <div class="song-title">⚔️ Halvan</div>
+    <div class="melody">Melodi: Trad.</div>
+    <div class="lyrics">Hur länge skall på bordet
+      den lilla halvan stå?
+      Skall snart ej höra order:
+      Nu halvan går, lät gå.
+      Det ärvda vikingasinne
+      till supen vrår igen
+      och helans trogna minne
+      i halvan går igen.</div>
+  </div>
+</div>
+
+<script>
+    function createConfetti() {
+        const confettiContainer = document.createElement('div');
+        confettiContainer.className = 'confetti';
+        document.body.appendChild(confettiContainer);
+
+        // Center the explosion at the middle of the viewport
+        const centerX = window.innerWidth / 2;
+        const centerY = window.innerHeight / 2;
+
+        // Create 80 confetti pieces that explode from center
+        for (let i = 0; i < 80; i++) {
+            const confettiPiece = document.createElement('div');
+            confettiPiece.className = 'confetti-piece';
+
+            // Position each piece at the center of the screen
+            confettiPiece.style.left = centerX + 'px';
+            confettiPiece.style.top = centerY + 'px';
+
+            // Calculate random direction and distance for explosion
+            const angle = (i / 80) * 2 * Math.PI + (Math.random() - 0.5) * 0.5;
+            const distance = 200 + Math.random() * 300;
+
+            const dx = Math.cos(angle) * distance;
+            const dy = Math.sin(angle) * distance;
+
+            // Set CSS custom properties for the animation
+            confettiPiece.style.setProperty('--dx', dx + 'px');
+            confettiPiece.style.setProperty('--dy', dy + 'px');
+
+            // Random animation delay for more natural effect
+            confettiPiece.style.animationDelay = Math.random() * 0.3 + 's';
+
+            confettiContainer.appendChild(confettiPiece);
+        }
+
+        // Remove confetti after 3 seconds
+        setTimeout(() => {
+            if (document.body.contains(confettiContainer)) {
+                document.body.removeChild(confettiContainer);
+            }
+        }, 3000);
+    }
+
+    function playRandomFartSound() {
+        const fartSounds = ['fart-1.wav', 'fart-7.mp3', 'fart-wav-4.wav'];
+        const randomSound = fartSounds[Math.floor(Math.random() * fartSounds.length)];
+
+        const audio = new Audio(randomSound);
+        audio.volume = 0.8;
+
+        return audio.play().then(() => {
+            console.log('Fart sound played successfully');
+        }).catch(e => {
+            console.log('Fart audio play failed:', e);
+        });
+    }
+
+    // Handle start button click
+    document.getElementById('startOverlay').addEventListener('click', () => {
+        // Remove overlay
+        document.getElementById('startOverlay').remove();
+
+        // Start the party!
+        playRandomFartSound();
+        createConfetti();
+    });
+</script>
+</body>
+</html>
